@@ -54,19 +54,20 @@ D19CNPM3_24810310270_VuongThanhThuy_BilliardsClub/
 ## MỤC 4: HÌNH ẢNH KẾT QUẢ CÁC MÀN HÌNH CHỨC NĂNG
 
 ### 1. Sơ đồ bàn trực quan (Trống / Đang chơi / Bảo trì / Đếm giờ)
-![Sơ đồ bàn](docs/01_so_do_ban.png)
+<img width="1917" height="1020" alt="image" src="https://github.com/user-attachments/assets/613222d9-e8e4-471b-b644-c62dae77285b" />
 
 ### 2. Gọi đồ uống / Thuê phụ kiện & DataGridView
-![Gọi dịch vụ](docs/02_goi_dich_vu.png)
+<img width="1917" height="1017" alt="image" src="https://github.com/user-attachments/assets/d7f54e00-1e0b-4275-8eb9-936c8f8a6b8e" />
 
 ### 3. Xác nhận thanh toán & tính tiền tự động
-![Thanh toán](docs/03_thanh_toan.png)
+<img width="1917" height="1020" alt="image" src="https://github.com/user-attachments/assets/6c0df5e4-151e-4649-87b1-ab1b9545be0a" />
+<img width="1917" height="1018" alt="image" src="https://github.com/user-attachments/assets/575d141b-a0de-4ef9-b77b-fa962cb4c677" />
 
 ### 4. Báo cáo cơ cấu doanh thu & hiệu suất bàn
-![Báo cáo doanh thu](docs/04_bao_cao_doanh_thu.png)
+<img width="1917" height="1017" alt="image" src="https://github.com/user-attachments/assets/78edd84d-694b-4344-9af2-07a82aab4066" />
 
 ### 5. Thống kê dịch vụ bán chạy & cảnh báo tồn kho
-![Cảnh báo tồn kho](docs/05_canh_bao_ton_kho.png)
+<img width="1917" height="1016" alt="image" src="https://github.com/user-attachments/assets/1e80b41e-8065-4427-82ba-8553bc1b16b1" />
 
 ## MỤC 5: VIDEO CHẠY DEMO
 
