@@ -65,6 +65,7 @@ D19CNPM3_24810310270_VuongThanhThuy_BilliardsClub/
 
 ### 4. Báo cáo cơ cấu doanh thu & hiệu suất bàn
 <img width="1917" height="1017" alt="image" src="https://github.com/user-attachments/assets/78edd84d-694b-4344-9af2-07a82aab4066" />
+<img width="1917" height="1020" alt="image" src="https://github.com/user-attachments/assets/88e243f7-526e-41a4-9af3-fc6f9c31a77a" />
 
 ### 5. Thống kê dịch vụ bán chạy & cảnh báo tồn kho
 <img width="1917" height="1016" alt="image" src="https://github.com/user-attachments/assets/1e80b41e-8065-4427-82ba-8553bc1b16b1" />
