@@ -56,18 +56,26 @@ namespace BilliardsClub.GUI.BieuDo
             g.SmoothingMode = SmoothingMode.AntiAlias;
             g.Clear(BackColor);
 
+            float rongTieuDe;
             using (Font fTieuDe = new Font("Segoe UI", 10F, FontStyle.Bold))
+            {
                 g.DrawString(TieuDe, fTieuDe, Brushes.Black, 8, 6);
+                rongTieuDe = g.MeasureString(TieuDe, fTieuDe).Width;
+            }
 
-            // Chú thích
+            // Chú thích: nằm bên phải tiêu đề, nếu không đủ chỗ thì xuống dòng dưới tiêu đề
+            float rongChuThich = cacDay.Sum(d => g.MeasureString(d.Ten, Font).Width + 20);
+            bool xuongDong = 8 + rongTieuDe + 16 + rongChuThich > Width - 10;
+            float yCT = xuongDong ? 28 : 8;
             float xCT = Width - 10;
             for (int i = cacDay.Count - 1; i >= 0; i--)
             {
                 SizeF sz = g.MeasureString(cacDay[i].Ten, Font);
                 xCT -= sz.Width + 20;
-                using (SolidBrush b = new SolidBrush(cacDay[i].Mau)) g.FillRectangle(b, xCT, 10, 12, 12);
-                g.DrawString(cacDay[i].Ten, Font, Brushes.DimGray, xCT + 15, 8);
+                using (SolidBrush b = new SolidBrush(cacDay[i].Mau)) g.FillRectangle(b, xCT, yCT + 2, 12, 12);
+                g.DrawString(cacDay[i].Ten, Font, Brushes.DimGray, xCT + 15, yCT);
             }
+            float lePhanTren = xuongDong ? 54 : 36;
 
             if (nhan.Length == 0 || cacDay.Count == 0)
             {
@@ -86,7 +94,7 @@ namespace BilliardsClub.GUI.BieuDo
             double buoc = BuocDep(max / 4);
             max = Math.Ceiling(max / buoc) * buoc;
 
-            RectangleF vung = new RectangleF(58, 36, Width - 72, Height - 36 - 42);
+            RectangleF vung = new RectangleF(58, lePhanTren, Width - 72, Height - lePhanTren - 42);
             if (vung.Width < 20 || vung.Height < 20) return;
 
             // Lưới + nhãn trục Y

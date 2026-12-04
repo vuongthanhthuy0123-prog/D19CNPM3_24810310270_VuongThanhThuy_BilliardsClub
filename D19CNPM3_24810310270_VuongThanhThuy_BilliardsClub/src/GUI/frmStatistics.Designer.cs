@@ -839,7 +839,8 @@ namespace BilliardsClub.GUI
             Font = new Font("Segoe UI", 9F);
             MinimizeBox = false;
             ShowInTaskbar = false;
-            MinimumSize = new Size(1100, 640);
+            WindowState = FormWindowState.Maximized;
+            MinimumSize = new Size(1000, 600);
             Name = "frmStatistics";
             StartPosition = FormStartPosition.CenterParent;
             Text = "Thống kê Kinh doanh - Billiards Club";

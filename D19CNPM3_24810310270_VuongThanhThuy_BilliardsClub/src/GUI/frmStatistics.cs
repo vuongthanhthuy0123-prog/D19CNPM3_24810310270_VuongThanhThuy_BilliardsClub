@@ -25,9 +25,62 @@ namespace BilliardsClub.GUI
             foreach (DataGridView g in new[] { dgvTheoNgay, dgvTheoBan, dgvTheoLoai, dgvKhungGio, dgvTopDV, dgvTonKho })
                 g.AutoGenerateColumns = false;
             dgvKhungGio.CellFormatting += dgvKhungGio_CellFormatting;
+
+            // Tự bố trí lại các bảng / biểu đồ theo kích thước thật của cửa sổ (đúng với mọi độ phân giải, mọi mức phóng chữ)
+            foreach (TabPage tab in tabThongKe.TabPages)
+                foreach (Control c in tab.Controls) c.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            tabThongKe.SizeChanged += (s, ev) => BoTri();
+            Shown += (s, ev) => BoTri();
+            BoTri();
             dtpDenNgay.Value = DateTime.Today;
             dtpTuNgay.Value = DateTime.Today.AddDays(-29);   // mặc định 30 ngày gần nhất
             XemThongKe();
+        }
+
+        // ======================= BỐ TRÍ GIAO DIỆN THEO KÍCH THƯỚC CỬA SỔ =======================
+        private void BoTri()
+        {
+            Rectangle vung = tabThongKe.DisplayRectangle;
+            int W = vung.Width - 8, H = vung.Height - 8;             // trừ phần viền của TabPage
+            if (W < 200 || H < 200) return;
+            float k = DeviceDpi / 96f;
+            int m = (int)(8 * k), dongTieuDe = (int)(22 * k);
+
+            // ---- Tab 1: 4 thẻ KPI + bảng theo ngày + biểu đồ cột + biểu đồ tròn ----
+            int kpiH = (int)(78 * k), kpiW = (W - 5 * m) / 4;
+            Panel[] the = { pnlDoanhThu, pnlTienGio, pnlTienDV, pnlSoKhach };
+            Label[] giaTri = { lblDoanhThu, lblTienGio, lblTienDV, lblSoKhach };
+            for (int i = 0; i < 4; i++)
+            {
+                the[i].SetBounds(m + i * (kpiW + m), m, kpiW, kpiH);
+                giaTri[i].Width = kpiW - giaTri[i].Left - 4;
+            }
+            int y = 2 * m + kpiH, h = H - y - m;
+            int bangW = (int)(W * 0.37), tronW = (int)(W * 0.21);
+            dgvTheoNgay.SetBounds(m, y, bangW, h);
+            bdCoCau.SetBounds(W - m - tronW, y, tronW, h);
+            bdDoanhThuNgay.SetBounds(2 * m + bangW, y, W - bangW - tronW - 4 * m, h);
+
+            // ---- Tab 2: bảng theo bàn + theo loại bàn (trái), khung giờ + biểu đồ (phải) ----
+            int traiW = (int)(W * 0.55), phaiX = 2 * m + traiW, phaiW = W - phaiX - m;
+            int conLai = H - 3 * m - 2 * dongTieuDe;
+            lblTheoBan.Location = new Point(m, m);
+            dgvTheoBan.SetBounds(m, m + dongTieuDe, traiW, (int)(conLai * 0.62));
+            lblTheoLoai.Location = new Point(m, dgvTheoBan.Bottom + m);
+            dgvTheoLoai.SetBounds(m, lblTheoLoai.Top + dongTieuDe, traiW, H - m - (lblTheoLoai.Top + dongTieuDe));
+            lblKhungGio.Location = new Point(phaiX, m);
+            dgvKhungGio.SetBounds(phaiX, m + dongTieuDe, phaiW, (int)(130 * k));
+            bdKhungGio.SetBounds(phaiX, dgvKhungGio.Bottom + m, phaiW, H - m - (dgvKhungGio.Bottom + m));
+
+            // ---- Tab 3: top 5 + biểu đồ (trái), cảnh báo tồn kho + nút xuất CSV (phải) ----
+            int nuaW = (W - 3 * m) / 2, x3 = 2 * m + nuaW;
+            lblTop.Location = new Point(m, m);
+            dgvTopDV.SetBounds(m, m + dongTieuDe, nuaW, (int)(170 * k));
+            bdTopDV.SetBounds(m, dgvTopDV.Bottom + m, nuaW, H - m - (dgvTopDV.Bottom + m));
+            lblTonKho.Location = new Point(x3, m);
+            int nutH = (int)(40 * k);
+            btnXuatCSV.SetBounds(x3, H - m - nutH, Math.Min(nuaW, (int)(280 * k)), nutH);
+            dgvTonKho.SetBounds(x3, m + dongTieuDe, W - x3 - m, btnXuatCSV.Top - m - (m + dongTieuDe));
         }
 
         private void btn7Ngay_Click(object sender, EventArgs e) { DatKhoang(DateTime.Today.AddDays(-6), DateTime.Today); }

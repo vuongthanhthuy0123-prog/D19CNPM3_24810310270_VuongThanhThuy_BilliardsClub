@@ -511,7 +511,8 @@ namespace BilliardsClub.GUI
             Font = new Font("Segoe UI", 9F);
             StartPosition = FormStartPosition.CenterScreen;
             MainMenuStrip = menuStrip1;
-            MinimumSize = new Size(1100, 700);
+            WindowState = FormWindowState.Maximized;
+            MinimumSize = new Size(1000, 640);
             Name = "frmMain";
             Text = "Hệ thống Quản lý Bàn Bida & Dịch vụ - Billiards Club";
             Load += frmMain_Load;
