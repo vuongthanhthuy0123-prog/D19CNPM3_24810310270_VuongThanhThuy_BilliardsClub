@@ -4,7 +4,7 @@
 
 - **Họ và tên sinh viên:** Vương Thanh Thúy
 - **Mã sinh viên:** 24810310270
-- **Lớp / Khóa:** D19CNPM3
+- **Lớp:** D19CNPM3
 
 ## MỤC 2: BÁO CÁO TỔNG KẾT
 
